@@ -76,7 +76,9 @@ export default function App() {
   const refreshMetrics = useCallback(async () => {
     try {
       const m = await fetchMetrics();
-      setMetrics(m);
+      // Backend returns {summary: {...}, recent: [...]}
+      // Merge them so MetricsPanel gets all fields
+      setMetrics({ ...(m.summary ?? m), recent: m.recent ?? [] });
     } catch {
       /* metrics failure is non-fatal */
     }
@@ -187,7 +189,7 @@ export default function App() {
             )}
             {metrics && (
               <span className="hidden sm:block text-slate-600">
-                {metrics.total_compilations} total runs · {((metrics.success_count / Math.max(metrics.total_compilations, 1)) * 100).toFixed(0)}% success
+                {metrics.total_requests ?? 0} total runs · {(((metrics.success_count ?? 0) / Math.max(metrics.total_requests ?? 1, 1)) * 100).toFixed(0)}% success
               </span>
             )}
           </div>

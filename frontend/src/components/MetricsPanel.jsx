@@ -158,12 +158,16 @@ export default function MetricsPanel({ metrics, runMetrics }) {
     );
   }
 
-  const successRate =
-    hasGlobal && metrics.total_compilations > 0
-      ? ((metrics.success_count / metrics.total_compilations) * 100).toFixed(1)
-      : '—';
+  // Backend summary: total_requests, success_count, failed_count, average_latency_ms, average_repair_attempts, most_common_failure_types
+  const totalRuns = metrics?.total_requests ?? metrics?.total_compilations ?? 0;
+  const successCount = metrics?.success_count ?? 0;
+  const failedCount = metrics?.failed_count ?? metrics?.failure_count ?? 0;
+  const avgLatency = metrics?.average_latency_ms ?? 0;
+  const avgRepairs = metrics?.average_repair_attempts ?? metrics?.average_retries ?? 0;
+  const failureTypesObj = metrics?.most_common_failure_types ?? metrics?.failure_types ?? {};
 
-  const failureTypes = hasGlobal ? Object.entries(metrics.failure_types ?? {}) : [];
+  const successRate = totalRuns > 0 ? ((successCount / totalRuns) * 100).toFixed(1) : '—';
+  const failureTypes = Object.entries(failureTypesObj);
   const maxFailureCount = Math.max(...failureTypes.map(([, v]) => v), 1);
 
   return (
@@ -183,7 +187,7 @@ export default function MetricsPanel({ metrics, runMetrics }) {
             />
             <StatCard
               label="Repair Attempts"
-              value={runMetrics.repair_count ?? runMetrics.retries ?? 0}
+              value={runMetrics.repair_attempts ?? runMetrics.repair_count ?? runMetrics.retries ?? 0}
               color="text-amber-300"
             />
             <StatCard
@@ -207,7 +211,7 @@ export default function MetricsPanel({ metrics, runMetrics }) {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <StatCard
                 label="Total Requests"
-                value={metrics.total_compilations ?? 0}
+                value={totalRuns}
                 color="text-slate-200"
               />
               <StatCard
@@ -217,12 +221,12 @@ export default function MetricsPanel({ metrics, runMetrics }) {
               />
               <StatCard
                 label="Avg Latency"
-                value={metrics.average_latency_ms != null ? `${Math.round(metrics.average_latency_ms)}ms` : '—'}
+                value={avgLatency != null ? `${Math.round(avgLatency)}ms` : '—'}
                 color="text-sky-300"
               />
               <StatCard
                 label="Avg Repairs / Run"
-                value={(metrics.average_retries ?? 0).toFixed(1)}
+                value={avgRepairs.toFixed(1)}
                 color="text-amber-300"
               />
             </div>
@@ -236,9 +240,9 @@ export default function MetricsPanel({ metrics, runMetrics }) {
             </h3>
             <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-5 flex items-center justify-center">
               <StatusRing
-                success={metrics.success_count}
-                failed={metrics.failure_count}
-                repaired={metrics.total_repairs}
+                success={successCount}
+                failed={failedCount}
+                repaired={0}
               />
             </div>
           </section>
@@ -272,7 +276,7 @@ export default function MetricsPanel({ metrics, runMetrics }) {
               <span className="w-2 h-2 rounded-full bg-purple-400" />
               Recent Runs
             </h3>
-            <RecentRunsTable runs={metrics.recent} />
+            <RecentRunsTable runs={metrics.recent ?? []} />
           </section>
         </>
       )}

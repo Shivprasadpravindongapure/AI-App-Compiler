@@ -9,14 +9,14 @@ const client = axios.create({
 });
 
 /**
- * POST /api/compile
+ * POST /generate
  * Run the full 7-stage pipeline on a natural-language prompt.
  * @param {string} prompt
- * @returns {Promise<import('./types').CompileResponse>}
+ * @returns {Promise<object>}
  */
 export async function generateApp(prompt) {
   try {
-    const { data } = await client.post('/api/compile', { prompt });
+    const { data } = await client.post('/generate', { prompt });
     return data;
   } catch (err) {
     throw new Error(
@@ -29,12 +29,12 @@ export async function generateApp(prompt) {
 }
 
 /**
- * POST /api/validate  (optional standalone validation)
+ * POST /validate  (standalone validation)
  * @param {object} config  AppConfig JSON
  */
 export async function validateConfig(config) {
   try {
-    const { data } = await client.post('/api/validate', config);
+    const { data } = await client.post('/validate', config);
     return data;
   } catch (err) {
     throw new Error(err.response?.data?.detail || err.message || 'Validation failed');
@@ -42,12 +42,12 @@ export async function validateConfig(config) {
 }
 
 /**
- * POST /api/simulate  (optional standalone simulation)
+ * POST /simulate  (standalone simulation)
  * @param {object} config  AppConfig JSON
  */
 export async function simulateConfig(config) {
   try {
-    const { data } = await client.post('/api/simulate', config);
+    const { data } = await client.post('/simulate', config);
     return data;
   } catch (err) {
     throw new Error(err.response?.data?.detail || err.message || 'Simulation failed');
@@ -55,12 +55,12 @@ export async function simulateConfig(config) {
 }
 
 /**
- * GET /api/metrics
+ * GET /metrics
  * Returns aggregated pipeline metrics from SQLite.
  */
 export async function fetchMetrics() {
   try {
-    const { data } = await client.get('/api/metrics');
+    const { data } = await client.get('/metrics');
     return data;
   } catch (err) {
     throw new Error(err.response?.data?.detail || err.message || 'Failed to fetch metrics');
@@ -68,11 +68,11 @@ export async function fetchMetrics() {
 }
 
 /**
- * GET /api/health
+ * GET /health
  */
 export async function checkHealth() {
   try {
-    const { data } = await client.get('/api/health');
+    const { data } = await client.get('/health');
     return data;
   } catch (err) {
     throw new Error(err.message || 'Health check failed');
