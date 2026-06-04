@@ -79,7 +79,8 @@ async def refine(config: AppConfig) -> AppConfig:
     changes: list[str] = []
 
     # Work on mutable dict representation
-    data = config.model_dump()
+    # Use mode='json' so all enums are serialized as their .value strings (e.g. "POST" not HttpMethod.POST)
+    data = config.model_dump(mode="json")
 
     # ── 1. Deduplicate auth roles ─────────────────────────────────────────────
     seen_roles: set[str] = set()

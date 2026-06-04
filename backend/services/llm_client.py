@@ -63,7 +63,7 @@ LLM_TEMPERATURE: float = float(os.getenv("LLM_TEMPERATURE", "0.2"))
 LLM_MAX_TOKENS: int    = int(os.getenv("LLM_MAX_TOKENS", "8192"))
 
 # Default model names (used when MODEL_NAME env var is not set)
-_DEFAULT_GEMINI_MODEL: str = "gemini-1.5-pro"
+_DEFAULT_GEMINI_MODEL: str = "gemini-2.0-flash"
 _DEFAULT_OPENAI_MODEL: str = "gpt-4o"
 
 def _active_model() -> str:
