@@ -1,0 +1,2517 @@
+{
+  "success": true,
+  "intent": {
+    "app_name": "Build Crm With",
+    "app_type": "analytics",
+    "description": "Build Crm With is a analytics application. Generated from keyword analysis of the user prompt.",
+    "features": [
+      "User authentication and login",
+      "Analytics and reporting dashboard",
+      "User dashboard",
+      "Admin management panel",
+      "Contact management"
+    ],
+    "entities": [
+      "User",
+      "Contact",
+      "Admin"
+    ],
+    "roles": [
+      "user",
+      "admin",
+      "manager"
+    ],
+    "assumptions": [
+      "Generated from keyword extraction due to LLM failure.",
+      "All assumptions are approximate; human review is recommended."
+    ],
+    "ambiguities": []
+  },
+  "system_design": {
+    "pages": [
+      {
+        "name": "Login",
+        "route": "/login",
+        "page_type": "auth",
+        "description": "User authentication page for login.",
+        "allowed_roles": [],
+        "requires_auth": false
+      },
+      {
+        "name": "Dashboard",
+        "route": "/dashboard",
+        "page_type": "dashboard",
+        "description": "Main dashboard for authenticated users.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Register",
+        "route": "/register",
+        "page_type": "auth",
+        "description": "New user registration page.",
+        "allowed_roles": [],
+        "requires_auth": false
+      },
+      {
+        "name": "Contact List",
+        "route": "/contacts",
+        "page_type": "list_view",
+        "description": "List all Contact records.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Contact Detail",
+        "route": "/contacts/:id",
+        "page_type": "detail_view",
+        "description": "View and edit a single Contact.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Admin List",
+        "route": "/admins",
+        "page_type": "list_view",
+        "description": "List all Admin records.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Admin Detail",
+        "route": "/admins/:id",
+        "page_type": "detail_view",
+        "description": "View and edit a single Admin.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Analytics",
+        "route": "/analytics",
+        "page_type": "report",
+        "description": "Analytics and reporting dashboard (admin only).",
+        "allowed_roles": [
+          "admin"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Admin Panel",
+        "route": "/admin",
+        "page_type": "dashboard",
+        "description": "Administrative management interface.",
+        "allowed_roles": [
+          "admin"
+        ],
+        "requires_auth": true
+      },
+      {
+        "name": "Settings",
+        "route": "/settings",
+        "page_type": "settings",
+        "description": "User settings and preferences.",
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "requires_auth": true
+      }
+    ],
+    "entities": [
+      {
+        "name": "User",
+        "description": "Core domain entity: User",
+        "attributes": [
+          {
+            "name": "id",
+            "data_type": "uuid",
+            "required": true,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "data_type": "datetime",
+            "required": true,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "data_type": "datetime",
+            "required": false,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "email",
+            "data_type": "string",
+            "required": true,
+            "description": "User email address"
+          },
+          {
+            "name": "password",
+            "data_type": "string",
+            "required": true,
+            "description": "Hashed password"
+          },
+          {
+            "name": "role",
+            "data_type": "string",
+            "required": true,
+            "description": "User role"
+          },
+          {
+            "name": "name",
+            "data_type": "string",
+            "required": false,
+            "description": "Display name"
+          }
+        ],
+        "relationships": []
+      },
+      {
+        "name": "Contact",
+        "description": "Core domain entity: Contact",
+        "attributes": [
+          {
+            "name": "id",
+            "data_type": "uuid",
+            "required": true,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "data_type": "datetime",
+            "required": true,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "data_type": "datetime",
+            "required": false,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "name",
+            "data_type": "string",
+            "required": true,
+            "description": "Contact name"
+          },
+          {
+            "name": "description",
+            "data_type": "string",
+            "required": false,
+            "description": "Contact description"
+          },
+          {
+            "name": "user_id",
+            "data_type": "reference",
+            "required": false,
+            "description": "Owning user"
+          }
+        ],
+        "relationships": [
+          "Contact belongs to User"
+        ]
+      },
+      {
+        "name": "Admin",
+        "description": "Core domain entity: Admin",
+        "attributes": [
+          {
+            "name": "id",
+            "data_type": "uuid",
+            "required": true,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "data_type": "datetime",
+            "required": true,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "data_type": "datetime",
+            "required": false,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "name",
+            "data_type": "string",
+            "required": true,
+            "description": "Admin name"
+          },
+          {
+            "name": "description",
+            "data_type": "string",
+            "required": false,
+            "description": "Admin description"
+          },
+          {
+            "name": "user_id",
+            "data_type": "reference",
+            "required": false,
+            "description": "Owning user"
+          }
+        ],
+        "relationships": [
+          "Admin belongs to User"
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "name": "User Registration",
+        "description": "New user creates an account.",
+        "trigger": "User visits /register",
+        "steps": [
+          {
+            "step": 1,
+            "actor": "user",
+            "action": "Navigates to /register",
+            "page": "/register",
+            "result": "Registration form displayed"
+          },
+          {
+            "step": 2,
+            "actor": "user",
+            "action": "Fills in email and password",
+            "page": "/register",
+            "result": "Form data captured"
+          },
+          {
+            "step": 3,
+            "actor": "system",
+            "action": "Validates and creates user account",
+            "page": "/register",
+            "result": "Account created, redirect to login"
+          }
+        ]
+      },
+      {
+        "name": "User Login",
+        "description": "Existing user authenticates.",
+        "trigger": "User visits /login",
+        "steps": [
+          {
+            "step": 1,
+            "actor": "user",
+            "action": "Navigates to /login",
+            "page": "/login",
+            "result": "Login form displayed"
+          },
+          {
+            "step": 2,
+            "actor": "user",
+            "action": "Enters credentials",
+            "page": "/login",
+            "result": "Credentials submitted"
+          },
+          {
+            "step": 3,
+            "actor": "system",
+            "action": "Validates credentials and issues JWT",
+            "page": "/login",
+            "result": "JWT token issued, redirect to /dashboard"
+          }
+        ]
+      },
+      {
+        "name": "Manage Contact",
+        "description": "CRUD operations for Contact records.",
+        "trigger": "User navigates to /contacts",
+        "steps": [
+          {
+            "step": 1,
+            "actor": "user",
+            "action": "Views list of Contacts",
+            "page": "/contacts",
+            "result": "List rendered"
+          },
+          {
+            "step": 2,
+            "actor": "user",
+            "action": "Creates or edits a Contact",
+            "page": "/contacts/:id",
+            "result": "Record saved"
+          },
+          {
+            "step": 3,
+            "actor": "system",
+            "action": "Persists change to database",
+            "page": "/contacts/:id",
+            "result": "Success response returned"
+          }
+        ]
+      },
+      {
+        "name": "Manage Admin",
+        "description": "CRUD operations for Admin records.",
+        "trigger": "User navigates to /admins",
+        "steps": [
+          {
+            "step": 1,
+            "actor": "user",
+            "action": "Views list of Admins",
+            "page": "/admins",
+            "result": "List rendered"
+          },
+          {
+            "step": 2,
+            "actor": "user",
+            "action": "Creates or edits a Admin",
+            "page": "/admins/:id",
+            "result": "Record saved"
+          },
+          {
+            "step": 3,
+            "actor": "system",
+            "action": "Persists change to database",
+            "page": "/admins/:id",
+            "result": "Success response returned"
+          }
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "name": "user",
+        "description": "Standard authenticated user",
+        "capabilities": [
+          "Can view own records",
+          "Can create and edit own records",
+          "Can manage own profile and settings"
+        ]
+      },
+      {
+        "name": "admin",
+        "description": "Administrator with full system access",
+        "capabilities": [
+          "Can view all records across all entities",
+          "Can create, edit, and delete any record",
+          "Can manage user accounts and roles",
+          "Can access analytics and reporting",
+          "Can configure system settings"
+        ]
+      },
+      {
+        "name": "manager",
+        "description": "Manager role with domain-specific capabilities",
+        "capabilities": [
+          "Can perform manager-specific operations",
+          "Can view own records",
+          "Can manage own profile"
+        ]
+      }
+    ],
+    "assumptions": [
+      "Generated from keyword extraction due to LLM failure.",
+      "All assumptions are approximate; human review is recommended.",
+      "Each entity in the intent maps to a list page and a detail/form page.",
+      "LoginPage and DashboardPage are always generated.",
+      "Standard CRUD flows are generated for all non-user entities.",
+      "Admin role always has full management capabilities.",
+      "Analytics pages are restricted to admin role by default."
+    ]
+  },
+  "app_config": {
+    "app": {
+      "name": "Build Crm With",
+      "type": "analytics",
+      "description": "Build Crm With is a analytics application. Generated from keyword analysis of the user prompt.",
+      "version": "1.0.0",
+      "tech_stack": {
+        "frontend": "React",
+        "backend": "FastAPI",
+        "db": "PostgreSQL",
+        "auth": "JWT"
+      }
+    },
+    "ui_schema": {
+      "pages": [
+        {
+          "name": "Login",
+          "route": "/login",
+          "layout": "AuthLayout",
+          "description": "User authentication page",
+          "requires_auth": false,
+          "allowed_roles": [],
+          "components": [
+            "LoginForm",
+            "AuthCard"
+          ],
+          "api_bindings": [
+            {
+              "component": "LoginForm",
+              "endpoint_path": "/api/auth/login",
+              "method": "POST",
+              "trigger": "onSubmit"
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "route": "/register",
+          "layout": "AuthLayout",
+          "description": "New user registration page",
+          "requires_auth": false,
+          "allowed_roles": [],
+          "components": [
+            "RegisterForm",
+            "AuthCard"
+          ],
+          "api_bindings": [
+            {
+              "component": "RegisterForm",
+              "endpoint_path": "/api/auth/register",
+              "method": "POST",
+              "trigger": "onSubmit"
+            }
+          ]
+        },
+        {
+          "name": "Dashboard",
+          "route": "/dashboard",
+          "layout": "MainLayout",
+          "description": "Main application dashboard",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "DashboardStats",
+            "RecentActivity",
+            "QuickActions"
+          ],
+          "api_bindings": [
+            {
+              "component": "DashboardStats",
+              "endpoint_path": "/api/users/me",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        },
+        {
+          "name": "Contact List",
+          "route": "/contacts",
+          "layout": "MainLayout",
+          "description": "List all Contact records",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ContactTable",
+            "ContactFilterBar"
+          ],
+          "api_bindings": [
+            {
+              "component": "ContactTable",
+              "endpoint_path": "/api/contacts",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        },
+        {
+          "name": "Contact Form",
+          "route": "/contacts/new",
+          "layout": "MainLayout",
+          "description": "Create or edit a Contact",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ContactForm"
+          ],
+          "api_bindings": [
+            {
+              "component": "ContactForm",
+              "endpoint_path": "/api/contacts",
+              "method": "POST",
+              "trigger": "onSubmit"
+            }
+          ]
+        },
+        {
+          "name": "Admin List",
+          "route": "/admins",
+          "layout": "MainLayout",
+          "description": "List all Admin records",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "AdminTable",
+            "AdminFilterBar"
+          ],
+          "api_bindings": [
+            {
+              "component": "AdminTable",
+              "endpoint_path": "/api/admins",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        },
+        {
+          "name": "Admin Form",
+          "route": "/admins/new",
+          "layout": "MainLayout",
+          "description": "Create or edit a Admin",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "AdminForm"
+          ],
+          "api_bindings": [
+            {
+              "component": "AdminForm",
+              "endpoint_path": "/api/admins",
+              "method": "POST",
+              "trigger": "onSubmit"
+            }
+          ]
+        },
+        {
+          "name": "Analytics",
+          "route": "/analytics",
+          "layout": "MainLayout",
+          "description": "Analytics and reporting (admin only)",
+          "requires_auth": true,
+          "allowed_roles": [
+            "admin"
+          ],
+          "components": [
+            "AnalyticsChart",
+            "MetricCards",
+            "ReportTable"
+          ],
+          "api_bindings": [
+            {
+              "component": "AnalyticsChart",
+              "endpoint_path": "/api/analytics",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        },
+        {
+          "name": "Admin Panel",
+          "route": "/admin",
+          "layout": "MainLayout",
+          "description": "Administrative management interface",
+          "requires_auth": true,
+          "allowed_roles": [
+            "admin"
+          ],
+          "components": [
+            "UserManagementTable",
+            "SystemStats"
+          ],
+          "api_bindings": [
+            {
+              "component": "UserManagementTable",
+              "endpoint_path": "/api/users",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "route": "/settings",
+          "layout": "MainLayout",
+          "description": "User settings and preferences",
+          "requires_auth": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ProfileForm",
+            "PasswordChangeForm"
+          ],
+          "api_bindings": [
+            {
+              "component": "ProfileForm",
+              "endpoint_path": "/api/users/me",
+              "method": "GET",
+              "trigger": "onMount"
+            }
+          ]
+        }
+      ],
+      "components": [
+        {
+          "name": "Navbar",
+          "component_type": "nav",
+          "props": [
+            "user",
+            "onLogout"
+          ],
+          "description": "Top navigation bar"
+        },
+        {
+          "name": "Sidebar",
+          "component_type": "nav",
+          "props": [
+            "routes",
+            "activeRoute"
+          ],
+          "description": "Side navigation menu"
+        },
+        {
+          "name": "Footer",
+          "component_type": "generic",
+          "props": [],
+          "description": "Page footer"
+        },
+        {
+          "name": "LoginForm",
+          "component_type": "form",
+          "props": [
+            "onSubmit",
+            "isLoading"
+          ],
+          "description": "Login form"
+        },
+        {
+          "name": "RegisterForm",
+          "component_type": "form",
+          "props": [
+            "onSubmit",
+            "isLoading"
+          ],
+          "description": "Registration form"
+        },
+        {
+          "name": "DashboardStats",
+          "component_type": "card",
+          "props": [
+            "data"
+          ],
+          "description": "Dashboard statistics cards"
+        }
+      ],
+      "layouts": [
+        {
+          "name": "MainLayout",
+          "structure": "topnav + sidebar + main content area + footer",
+          "shared_components": [
+            "Navbar",
+            "Sidebar",
+            "Footer"
+          ]
+        },
+        {
+          "name": "AuthLayout",
+          "structure": "centered card layout",
+          "shared_components": [
+            "AuthCard"
+          ]
+        }
+      ]
+    },
+    "api_schema": {
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/auth/register",
+          "description": "Register a new user account",
+          "request_fields": [
+            {
+              "name": "email",
+              "field_type": "string",
+              "required": true,
+              "description": "User email"
+            },
+            {
+              "name": "password",
+              "field_type": "string",
+              "required": true,
+              "description": "Password"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "required": false,
+              "description": "Display name"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "New user ID"
+            },
+            {
+              "name": "email",
+              "field_type": "string",
+              "nullable": false,
+              "description": "User email"
+            },
+            {
+              "name": "token",
+              "field_type": "string",
+              "nullable": false,
+              "description": "JWT token"
+            }
+          ],
+          "auth_required": false,
+          "allowed_roles": []
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "description": "Authenticate and receive a JWT token",
+          "request_fields": [
+            {
+              "name": "email",
+              "field_type": "string",
+              "required": true,
+              "description": "User email"
+            },
+            {
+              "name": "password",
+              "field_type": "string",
+              "required": true,
+              "description": "Password"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "token",
+              "field_type": "string",
+              "nullable": false,
+              "description": "JWT access token"
+            },
+            {
+              "name": "user",
+              "field_type": "object",
+              "nullable": false,
+              "description": "User object"
+            }
+          ],
+          "auth_required": false,
+          "allowed_roles": []
+        },
+        {
+          "method": "GET",
+          "path": "/api/users/me",
+          "description": "Get current user profile",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "User ID"
+            },
+            {
+              "name": "email",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Email"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "nullable": true,
+              "description": "Name"
+            },
+            {
+              "name": "role",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Role"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/users",
+          "description": "List all users (admin only)",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "users",
+              "field_type": "array",
+              "nullable": false,
+              "description": "User list"
+            },
+            {
+              "name": "total",
+              "field_type": "integer",
+              "nullable": false,
+              "description": "Total count"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "admin"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/contacts",
+          "description": "List all contacts",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "contacts",
+              "field_type": "array",
+              "nullable": false,
+              "description": "List of contacts"
+            },
+            {
+              "name": "total",
+              "field_type": "integer",
+              "nullable": false,
+              "description": "Total count"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/contacts/:id",
+          "description": "Get a single Contact by ID",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "ID"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Name"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/contacts",
+          "description": "Create a new Contact",
+          "request_fields": [
+            {
+              "name": "name",
+              "field_type": "string",
+              "required": true,
+              "description": "Contact name"
+            },
+            {
+              "name": "description",
+              "field_type": "string",
+              "required": false,
+              "description": "Description"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Created ID"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Name"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "PUT",
+          "path": "/api/contacts/:id",
+          "description": "Update a Contact",
+          "request_fields": [
+            {
+              "name": "name",
+              "field_type": "string",
+              "required": false,
+              "description": "Updated name"
+            },
+            {
+              "name": "description",
+              "field_type": "string",
+              "required": false,
+              "description": "Updated description"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "ID"
+            },
+            {
+              "name": "updated",
+              "field_type": "boolean",
+              "nullable": false,
+              "description": "Success flag"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/contacts/:id",
+          "description": "Delete a Contact",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "deleted",
+              "field_type": "boolean",
+              "nullable": false,
+              "description": "Success flag"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "admin"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/admins",
+          "description": "List all admins",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "admins",
+              "field_type": "array",
+              "nullable": false,
+              "description": "List of admins"
+            },
+            {
+              "name": "total",
+              "field_type": "integer",
+              "nullable": false,
+              "description": "Total count"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/admins/:id",
+          "description": "Get a single Admin by ID",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "ID"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Name"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/admins",
+          "description": "Create a new Admin",
+          "request_fields": [
+            {
+              "name": "name",
+              "field_type": "string",
+              "required": true,
+              "description": "Admin name"
+            },
+            {
+              "name": "description",
+              "field_type": "string",
+              "required": false,
+              "description": "Description"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Created ID"
+            },
+            {
+              "name": "name",
+              "field_type": "string",
+              "nullable": false,
+              "description": "Name"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admins/:id",
+          "description": "Update a Admin",
+          "request_fields": [
+            {
+              "name": "name",
+              "field_type": "string",
+              "required": false,
+              "description": "Updated name"
+            },
+            {
+              "name": "description",
+              "field_type": "string",
+              "required": false,
+              "description": "Updated description"
+            }
+          ],
+          "response_fields": [
+            {
+              "name": "id",
+              "field_type": "string",
+              "nullable": false,
+              "description": "ID"
+            },
+            {
+              "name": "updated",
+              "field_type": "boolean",
+              "nullable": false,
+              "description": "Success flag"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "user",
+            "admin",
+            "manager"
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admins/:id",
+          "description": "Delete a Admin",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "deleted",
+              "field_type": "boolean",
+              "nullable": false,
+              "description": "Success flag"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "admin"
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/analytics",
+          "description": "Get analytics summary (admin only)",
+          "request_fields": [],
+          "response_fields": [
+            {
+              "name": "summary",
+              "field_type": "object",
+              "nullable": false,
+              "description": "Analytics data"
+            }
+          ],
+          "auth_required": true,
+          "allowed_roles": [
+            "admin"
+          ]
+        }
+      ]
+    },
+    "db_schema": {
+      "tables": [
+        {
+          "name": "users",
+          "description": "Table for users records",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "required": true,
+              "primary_key": true,
+              "unique": true,
+              "default": null,
+              "description": "Primary key"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Creation timestamp"
+            },
+            {
+              "name": "updated_at",
+              "type": "datetime",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Last update timestamp"
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "required": true,
+              "primary_key": false,
+              "unique": true,
+              "default": null,
+              "description": "User email"
+            },
+            {
+              "name": "password_hash",
+              "type": "string",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Hashed password"
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": "user",
+              "description": "User role"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Display name"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "name": "contacts",
+          "description": "Table for contacts records",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "required": true,
+              "primary_key": true,
+              "unique": true,
+              "default": null,
+              "description": "Primary key"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Creation timestamp"
+            },
+            {
+              "name": "updated_at",
+              "type": "datetime",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Last update timestamp"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Contact name"
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Contact description"
+            },
+            {
+              "name": "user_id",
+              "type": "string",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "FK to users"
+            }
+          ],
+          "relations": [
+            {
+              "from_table": "contacts",
+              "from_column": "user_id",
+              "to_table": "users",
+              "to_column": "id",
+              "relation_type": "many_to_one"
+            }
+          ]
+        },
+        {
+          "name": "admins",
+          "description": "Table for admins records",
+          "columns": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "required": true,
+              "primary_key": true,
+              "unique": true,
+              "default": null,
+              "description": "Primary key"
+            },
+            {
+              "name": "created_at",
+              "type": "datetime",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Creation timestamp"
+            },
+            {
+              "name": "updated_at",
+              "type": "datetime",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Last update timestamp"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Admin name"
+            },
+            {
+              "name": "description",
+              "type": "text",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "Admin description"
+            },
+            {
+              "name": "user_id",
+              "type": "string",
+              "required": false,
+              "primary_key": false,
+              "unique": false,
+              "default": null,
+              "description": "FK to users"
+            }
+          ],
+          "relations": [
+            {
+              "from_table": "admins",
+              "from_column": "user_id",
+              "to_table": "users",
+              "to_column": "id",
+              "relation_type": "many_to_one"
+            }
+          ]
+        }
+      ]
+    },
+    "auth_schema": {
+      "auth_type": "jwt",
+      "roles": [
+        "user",
+        "admin",
+        "manager"
+      ],
+      "permissions": [
+        {
+          "name": "users:create",
+          "resource": "users",
+          "action": "create",
+          "description": "Can create users"
+        },
+        {
+          "name": "users:read",
+          "resource": "users",
+          "action": "read",
+          "description": "Can read users"
+        },
+        {
+          "name": "users:update",
+          "resource": "users",
+          "action": "update",
+          "description": "Can update users"
+        },
+        {
+          "name": "users:delete",
+          "resource": "users",
+          "action": "delete",
+          "description": "Can delete users"
+        },
+        {
+          "name": "users:list",
+          "resource": "users",
+          "action": "list",
+          "description": "Can list users"
+        },
+        {
+          "name": "contacts:create",
+          "resource": "contacts",
+          "action": "create",
+          "description": "Can create contacts"
+        },
+        {
+          "name": "contacts:read",
+          "resource": "contacts",
+          "action": "read",
+          "description": "Can read contacts"
+        },
+        {
+          "name": "contacts:update",
+          "resource": "contacts",
+          "action": "update",
+          "description": "Can update contacts"
+        },
+        {
+          "name": "contacts:delete",
+          "resource": "contacts",
+          "action": "delete",
+          "description": "Can delete contacts"
+        },
+        {
+          "name": "contacts:list",
+          "resource": "contacts",
+          "action": "list",
+          "description": "Can list contacts"
+        },
+        {
+          "name": "admins:create",
+          "resource": "admins",
+          "action": "create",
+          "description": "Can create admins"
+        },
+        {
+          "name": "admins:read",
+          "resource": "admins",
+          "action": "read",
+          "description": "Can read admins"
+        },
+        {
+          "name": "admins:update",
+          "resource": "admins",
+          "action": "update",
+          "description": "Can update admins"
+        },
+        {
+          "name": "admins:delete",
+          "resource": "admins",
+          "action": "delete",
+          "description": "Can delete admins"
+        },
+        {
+          "name": "admins:list",
+          "resource": "admins",
+          "action": "list",
+          "description": "Can list admins"
+        }
+      ],
+      "access_rules": [
+        {
+          "role": "user",
+          "permissions": [
+            "users:read",
+            "users:list",
+            "contacts:read",
+            "contacts:list",
+            "admins:read",
+            "admins:list"
+          ],
+          "conditions": [
+            "Only access own resources (user_id must match)"
+          ]
+        },
+        {
+          "role": "admin",
+          "permissions": [
+            "users:create",
+            "users:read",
+            "users:update",
+            "users:delete",
+            "users:list",
+            "contacts:create",
+            "contacts:read",
+            "contacts:update",
+            "contacts:delete",
+            "contacts:list",
+            "admins:create",
+            "admins:read",
+            "admins:update",
+            "admins:delete",
+            "admins:list"
+          ],
+          "conditions": []
+        },
+        {
+          "role": "manager",
+          "permissions": [
+            "users:read",
+            "users:list",
+            "contacts:read",
+            "contacts:list",
+            "admins:read",
+            "admins:list"
+          ],
+          "conditions": [
+            "Only access own resources (user_id must match)"
+          ]
+        }
+      ]
+    },
+    "business_logic": {
+      "rules": [
+        {
+          "name": "require_authentication",
+          "description": "Protected routes require a valid JWT token",
+          "conditions": [
+            "request.path is a protected route",
+            "request.headers.Authorization is missing or invalid"
+          ],
+          "actions": [
+            "Return 401 Unauthorized",
+            "Redirect to /login"
+          ],
+          "applies_to": [
+            "all protected endpoints"
+          ]
+        },
+        {
+          "name": "role_based_access",
+          "description": "Endpoints enforce role-based access control",
+          "conditions": [
+            "user.role not in endpoint.allowed_roles"
+          ],
+          "actions": [
+            "Return 403 Forbidden"
+          ],
+          "applies_to": [
+            "all auth-required endpoints"
+          ]
+        }
+      ]
+    },
+    "assumptions": [
+      "Generated from keyword extraction due to LLM failure.",
+      "All assumptions are approximate; human review is recommended.",
+      "Each entity in the intent maps to a list page and a detail/form page.",
+      "LoginPage and DashboardPage are always generated.",
+      "Standard CRUD flows are generated for all non-user entities.",
+      "Admin role always has full management capabilities.",
+      "Analytics pages are restricted to admin role by default.",
+      "JWT authentication is used for all protected routes.",
+      "RESTful API convention used: /api/{resource} for collections, /api/{resource}/:id for single records.",
+      "All DB tables include id (UUID PK), created_at, updated_at columns.",
+      "Standard CRUD endpoints generated for all entities.",
+      "AppConfig generated from intent and design using deterministic fallback."
+    ],
+    "metadata": {
+      "compiled_at": "2026-06-04T05:23:05.275753+00:00",
+      "model": "fallback-deterministic",
+      "provider": "gemini",
+      "stage": "schema_generator"
+    }
+  },
+  "validation_errors": [],
+  "validation_warnings": [],
+  "repair_logs": [],
+  "runtime_preview": {
+    "status": "success",
+    "generated_pages": [
+      {
+        "name": "Login",
+        "route": "/login",
+        "description": "User authentication page",
+        "components": [
+          "LoginForm",
+          "AuthCard"
+        ],
+        "requires_auth": false,
+        "allowed_roles": []
+      },
+      {
+        "name": "Register",
+        "route": "/register",
+        "description": "New user registration page",
+        "components": [
+          "RegisterForm",
+          "AuthCard"
+        ],
+        "requires_auth": false,
+        "allowed_roles": []
+      },
+      {
+        "name": "Dashboard",
+        "route": "/dashboard",
+        "description": "Main application dashboard",
+        "components": [
+          "DashboardStats",
+          "RecentActivity",
+          "QuickActions"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "name": "Contact List",
+        "route": "/contacts",
+        "description": "List all Contact records",
+        "components": [
+          "ContactTable",
+          "ContactFilterBar"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "name": "Contact Form",
+        "route": "/contacts/new",
+        "description": "Create or edit a Contact",
+        "components": [
+          "ContactForm"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "name": "Admin List",
+        "route": "/admins",
+        "description": "List all Admin records",
+        "components": [
+          "AdminTable",
+          "AdminFilterBar"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "name": "Admin Form",
+        "route": "/admins/new",
+        "description": "Create or edit a Admin",
+        "components": [
+          "AdminForm"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "name": "Analytics",
+        "route": "/analytics",
+        "description": "Analytics and reporting (admin only)",
+        "components": [
+          "AnalyticsChart",
+          "MetricCards",
+          "ReportTable"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      },
+      {
+        "name": "Admin Panel",
+        "route": "/admin",
+        "description": "Administrative management interface",
+        "components": [
+          "UserManagementTable",
+          "SystemStats"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      },
+      {
+        "name": "Settings",
+        "route": "/settings",
+        "description": "User settings and preferences",
+        "components": [
+          "ProfileForm",
+          "PasswordChangeForm"
+        ],
+        "requires_auth": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      }
+    ],
+    "generated_apis": [
+      {
+        "method": "POST",
+        "path": "/api/auth/register",
+        "description": "Register a new user account",
+        "auth_required": false,
+        "allowed_roles": []
+      },
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "description": "Authenticate and receive a JWT token",
+        "auth_required": false,
+        "allowed_roles": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/me",
+        "description": "Get current user profile",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/users",
+        "description": "List all users (admin only)",
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/contacts",
+        "description": "List all contacts",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/contacts/:id",
+        "description": "Get a single Contact by ID",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/contacts",
+        "description": "Create a new Contact",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/contacts/:id",
+        "description": "Update a Contact",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/contacts/:id",
+        "description": "Delete a Contact",
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/admins",
+        "description": "List all admins",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/admins/:id",
+        "description": "Get a single Admin by ID",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/admins",
+        "description": "Create a new Admin",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admins/:id",
+        "description": "Update a Admin",
+        "auth_required": true,
+        "allowed_roles": [
+          "user",
+          "admin",
+          "manager"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/admins/:id",
+        "description": "Delete a Admin",
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/analytics",
+        "description": "Get analytics summary (admin only)",
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ]
+      }
+    ],
+    "generated_tables": [
+      {
+        "name": "users",
+        "description": "Table for users records",
+        "column_count": 7,
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "sqlite_type": "TEXT",
+            "primary_key": true,
+            "required": true,
+            "unique": true,
+            "default": null,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": true,
+            "default": null,
+            "description": "User email"
+          },
+          {
+            "name": "password_hash",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Hashed password"
+          },
+          {
+            "name": "role",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": "user",
+            "description": "User role"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Display name"
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "description": "Table for contacts records",
+        "column_count": 6,
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "sqlite_type": "TEXT",
+            "primary_key": true,
+            "required": true,
+            "unique": true,
+            "default": null,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Contact name"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Contact description"
+          },
+          {
+            "name": "user_id",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "FK to users"
+          }
+        ]
+      },
+      {
+        "name": "admins",
+        "description": "Table for admins records",
+        "column_count": 6,
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "sqlite_type": "TEXT",
+            "primary_key": true,
+            "required": true,
+            "unique": true,
+            "default": null,
+            "description": "Primary key"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Creation timestamp"
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Last update timestamp"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": true,
+            "unique": false,
+            "default": null,
+            "description": "Admin name"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "Admin description"
+          },
+          {
+            "name": "user_id",
+            "type": "string",
+            "sqlite_type": "TEXT",
+            "primary_key": false,
+            "required": false,
+            "unique": false,
+            "default": null,
+            "description": "FK to users"
+          }
+        ]
+      }
+    ],
+    "generated_roles": [
+      {
+        "name": "user",
+        "permissions": [
+          "users:read",
+          "users:list",
+          "contacts:read",
+          "contacts:list",
+          "admins:read",
+          "admins:list"
+        ]
+      },
+      {
+        "name": "admin",
+        "permissions": [
+          "users:create",
+          "users:read",
+          "users:update",
+          "users:delete",
+          "users:list",
+          "contacts:create",
+          "contacts:read",
+          "contacts:update",
+          "contacts:delete",
+          "contacts:list",
+          "admins:create",
+          "admins:read",
+          "admins:update",
+          "admins:delete",
+          "admins:list"
+        ]
+      },
+      {
+        "name": "manager",
+        "permissions": [
+          "users:read",
+          "users:list",
+          "contacts:read",
+          "contacts:list",
+          "admins:read",
+          "admins:list"
+        ]
+      }
+    ],
+    "sql_preview": [
+      "-- SQLite schema preview generated by AI App Compiler",
+      "-- App: Build Crm With  |  Version: 1.0.0",
+      "",
+      "PRAGMA foreign_keys = ON;",
+      "",
+      "CREATE TABLE IF NOT EXISTS users (\n    id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    updated_at TEXT,\n    email TEXT NOT NULL UNIQUE,\n    password_hash TEXT NOT NULL,\n    role TEXT NOT NULL DEFAULT 'user',\n    name TEXT\n);",
+      "",
+      "CREATE TABLE IF NOT EXISTS contacts (\n    id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    updated_at TEXT,\n    name TEXT NOT NULL,\n    description TEXT,\n    user_id TEXT,\n    FOREIGN KEY (user_id) REFERENCES users(id)\n);",
+      "",
+      "CREATE TABLE IF NOT EXISTS admins (\n    id TEXT NOT NULL PRIMARY KEY,\n    created_at TEXT NOT NULL,\n    updated_at TEXT,\n    name TEXT NOT NULL,\n    description TEXT,\n    user_id TEXT,\n    FOREIGN KEY (user_id) REFERENCES users(id)\n);",
+      ""
+    ],
+    "preview": {
+      "app_name": "Build Crm With",
+      "category": "analytics",
+      "version": "1.0.0",
+      "tech_stack": {
+        "frontend": "React",
+        "backend": "FastAPI",
+        "db": "PostgreSQL",
+        "auth": "JWT"
+      },
+      "pages": [
+        {
+          "name": "Login",
+          "route": "/login",
+          "auth_required": false,
+          "roles": [],
+          "components": [
+            "LoginForm",
+            "AuthCard"
+          ]
+        },
+        {
+          "name": "Register",
+          "route": "/register",
+          "auth_required": false,
+          "roles": [],
+          "components": [
+            "RegisterForm",
+            "AuthCard"
+          ]
+        },
+        {
+          "name": "Dashboard",
+          "route": "/dashboard",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "DashboardStats",
+            "RecentActivity",
+            "QuickActions"
+          ]
+        },
+        {
+          "name": "Contact List",
+          "route": "/contacts",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ContactTable",
+            "ContactFilterBar"
+          ]
+        },
+        {
+          "name": "Contact Form",
+          "route": "/contacts/new",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ContactForm"
+          ]
+        },
+        {
+          "name": "Admin List",
+          "route": "/admins",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "AdminTable",
+            "AdminFilterBar"
+          ]
+        },
+        {
+          "name": "Admin Form",
+          "route": "/admins/new",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "AdminForm"
+          ]
+        },
+        {
+          "name": "Analytics",
+          "route": "/analytics",
+          "auth_required": true,
+          "roles": [
+            "admin"
+          ],
+          "components": [
+            "AnalyticsChart",
+            "MetricCards",
+            "ReportTable"
+          ]
+        },
+        {
+          "name": "Admin Panel",
+          "route": "/admin",
+          "auth_required": true,
+          "roles": [
+            "admin"
+          ],
+          "components": [
+            "UserManagementTable",
+            "SystemStats"
+          ]
+        },
+        {
+          "name": "Settings",
+          "route": "/settings",
+          "auth_required": true,
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "components": [
+            "ProfileForm",
+            "PasswordChangeForm"
+          ]
+        }
+      ],
+      "navigation": [
+        {
+          "label": "Login",
+          "route": "/login",
+          "roles": [
+            "*"
+          ],
+          "public": true
+        },
+        {
+          "label": "Register",
+          "route": "/register",
+          "roles": [
+            "*"
+          ],
+          "public": true
+        },
+        {
+          "label": "Dashboard",
+          "route": "/dashboard",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        },
+        {
+          "label": "Contact List",
+          "route": "/contacts",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        },
+        {
+          "label": "Contact Form",
+          "route": "/contacts/new",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        },
+        {
+          "label": "Admin List",
+          "route": "/admins",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        },
+        {
+          "label": "Admin Form",
+          "route": "/admins/new",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        },
+        {
+          "label": "Analytics",
+          "route": "/analytics",
+          "roles": [
+            "admin"
+          ],
+          "public": false
+        },
+        {
+          "label": "Admin Panel",
+          "route": "/admin",
+          "roles": [
+            "admin"
+          ],
+          "public": false
+        },
+        {
+          "label": "Settings",
+          "route": "/settings",
+          "roles": [
+            "user",
+            "admin",
+            "manager"
+          ],
+          "public": false
+        }
+      ],
+      "role_access": {
+        "user": [
+          "/login",
+          "/register",
+          "/dashboard",
+          "/contacts",
+          "/contacts/new",
+          "/admins",
+          "/admins/new",
+          "/settings"
+        ],
+        "admin": [
+          "/login",
+          "/register",
+          "/dashboard",
+          "/contacts",
+          "/contacts/new",
+          "/admins",
+          "/admins/new",
+          "/analytics",
+          "/admin",
+          "/settings"
+        ],
+        "manager": [
+          "/login",
+          "/register",
+          "/dashboard",
+          "/contacts",
+          "/contacts/new",
+          "/admins",
+          "/admins/new",
+          "/settings"
+        ]
+      },
+      "business_rules_checklist": [
+        {
+          "rule_name": "require_authentication",
+          "conditions": [
+            "request.path is a protected route",
+            "request.headers.Authorization is missing or invalid"
+          ],
+          "actions": [
+            "Return 401 Unauthorized",
+            "Redirect to /login"
+          ],
+          "applies_to": [
+            "all protected endpoints"
+          ]
+        },
+        {
+          "rule_name": "role_based_access",
+          "conditions": [
+            "user.role not in endpoint.allowed_roles"
+          ],
+          "actions": [
+            "Return 403 Forbidden"
+          ],
+          "applies_to": [
+            "all auth-required endpoints"
+          ]
+        }
+      ],
+      "summary": {
+        "page_count": 10,
+        "endpoint_count": 15,
+        "table_count": 3,
+        "role_count": 3,
+        "rule_count": 2,
+        "component_count": 6
+      },
+      "coverage": {
+        "total_tables": 3,
+        "covered_by_api": 3,
+        "coverage_pct": 100.0
+      },
+      "sql_preview_lines": 11,
+      "auth_type": "jwt"
+    }
+  },
+  "metrics": {
+    "latency_ms": 15730.69,
+    "repair_attempts": 0,
+    "validation_errors_before_repair": 0,
+    "validation_errors_after_repair": 0
+  },
+  "error": null,
+  "request_id": "9909ba6e-de3f-452f-9dae-5ccc8a899f67"
+}

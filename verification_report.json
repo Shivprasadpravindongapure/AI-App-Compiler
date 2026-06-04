@@ -1,0 +1,610 @@
+{
+  "generated_at": "2026-06-04T11:03:29.246036",
+  "summary": {
+    "total_runs": 15,
+    "successes": 15,
+    "crashes": 0,
+    "avg_latency_s": 18.69,
+    "pipeline_score": "120/120",
+    "success_rate_pct": 100.0
+  },
+  "results": [
+    {
+      "id": "R01",
+      "category": "CRM",
+      "prompt": "Build a CRM with login, contacts, deals pipeline, role-based access for sales re",
+      "success": true,
+      "elapsed_s": 18.3,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 10,
+        "endpoints": 15,
+        "tables": 3,
+        "sql": 3,
+        "roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "User authentication and login",
+          "Analytics and reporting dashboard",
+          "User dashboard"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "category": "E-Commerce",
+      "prompt": "Create an online bookstore where customers browse books, add to cart, checkout w",
+      "success": true,
+      "elapsed_s": 18.32,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 18,
+        "endpoints": 35,
+        "tables": 7,
+        "sql": 7,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Payment processing",
+          "Checkout and payment",
+          "Analytics and reporting dashboard"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "category": "Project Management",
+      "prompt": "Build a project management tool with Kanban boards, task assignments, due dates,",
+      "success": true,
+      "elapsed_s": 18.07,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 11,
+        "endpoints": 20,
+        "tables": 4,
+        "sql": 4,
+        "roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Build Project Management core functionality"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "category": "Healthcare",
+      "prompt": "Build a patient appointment booking system for a clinic. Patients book appointme",
+      "success": true,
+      "elapsed_s": 17.7,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 16,
+        "endpoints": 30,
+        "tables": 6,
+        "sql": 6,
+        "roles": [
+          "user",
+          "admin",
+          "patient",
+          "doctor"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Reporting and data export",
+          "Admin management panel",
+          "Booking and scheduling"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "category": "SaaS + Payments",
+      "prompt": "Create a SaaS analytics platform with premium subscription plans, Stripe payment",
+      "success": true,
+      "elapsed_s": 17.3,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 14,
+        "endpoints": 25,
+        "tables": 5,
+        "sql": 5,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Payment processing",
+          "Premium subscription management",
+          "Subscription and billing management"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "category": "VAGUE",
+      "prompt": "Build me an app",
+      "success": true,
+      "elapsed_s": 17.86,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 7,
+        "endpoints": 10,
+        "tables": 2,
+        "sql": 2,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Build App core functionality"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "category": "VAGUE",
+      "prompt": "I need something for my business",
+      "success": true,
+      "elapsed_s": 17.77,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 7,
+        "endpoints": 10,
+        "tables": 2,
+        "sql": 2,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Need Something For core functionality"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "category": "CONFLICTING",
+      "prompt": "Build a fully public app with no login but also with user profiles and private d",
+      "success": true,
+      "elapsed_s": 17.9,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 7,
+        "endpoints": 10,
+        "tables": 2,
+        "sql": 2,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "User authentication and login",
+          "User profile management"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "category": "INCOMPLETE",
+      "prompt": "Build a marketplace with sellers and buyers",
+      "success": true,
+      "elapsed_s": 17.39,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 9,
+        "endpoints": 15,
+        "tables": 3,
+        "sql": 3,
+        "roles": [
+          "user",
+          "admin",
+          "buyer",
+          "seller"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Build Marketplace With core functionality"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "category": "COMPLEX",
+      "prompt": "Build a freelance marketplace like Upwork. Clients post jobs, freelancers bid, p",
+      "success": true,
+      "elapsed_s": 17.32,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 14,
+        "endpoints": 25,
+        "tables": 5,
+        "sql": 5,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Payment processing",
+          "Analytics and reporting dashboard",
+          "Admin management panel"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "category": "PREMIUM+ANALYTICS",
+      "prompt": "Create a fitness app where users track workouts and premium users get AI coachin",
+      "success": true,
+      "elapsed_s": 33.39,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 10,
+        "endpoints": 15,
+        "tables": 3,
+        "sql": 3,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Premium subscription management",
+          "Subscription and billing management",
+          "Analytics and reporting dashboard"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "category": "MULTI-ROLE",
+      "prompt": "Build an HR platform with employees, managers, HR admins and super-admins. Inclu",
+      "success": true,
+      "elapsed_s": 17.47,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 11,
+        "endpoints": 20,
+        "tables": 4,
+        "sql": 4,
+        "roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Payment processing",
+          "Admin management panel",
+          "Ratings and reviews"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "category": "CONTACTS-PAYMENTS",
+      "prompt": "Build a CRM with contacts, premium plan, payments and analytics",
+      "success": true,
+      "elapsed_s": 17.36,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 12,
+        "endpoints": 20,
+        "tables": 4,
+        "sql": 4,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "Payment processing",
+          "Premium subscription management",
+          "Analytics and reporting dashboard"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "category": "SINGLE-WORD",
+      "prompt": "ecommerce",
+      "success": true,
+      "elapsed_s": 17.06,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 7,
+        "endpoints": 10,
+        "tables": 2,
+        "sql": 2,
+        "roles": [
+          "user",
+          "admin"
+        ],
+        "repairs": 1,
+        "errors": [],
+        "features": [
+          "Ecommerce core functionality"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "category": "VERY-LONG",
+      "prompt": "Build a multi-tenant enterprise SaaS HR management platform with employee onboar",
+      "success": true,
+      "elapsed_s": 17.22,
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "checks": {
+          "pipeline_success": true,
+          "intent_extracted": true,
+          "features_found": true,
+          "config_generated": true,
+          "validation_passed": true,
+          "pages_generated": true,
+          "endpoints_generated": true,
+          "sql_generated": true
+        },
+        "pages": 14,
+        "endpoints": 25,
+        "tables": 5,
+        "sql": 5,
+        "roles": [
+          "user",
+          "admin",
+          "manager"
+        ],
+        "repairs": 0,
+        "errors": [],
+        "features": [
+          "User authentication and login",
+          "Payment processing",
+          "Subscription and billing management"
+        ],
+        "assumptions": [
+          "Generated from keyword extraction due to LLM failure.",
+          "All assumptions are approximate; human review is recommended."
+        ]
+      }
+    }
+  ]
+}
