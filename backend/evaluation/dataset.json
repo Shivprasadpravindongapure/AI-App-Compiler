@@ -1,0 +1,226 @@
+{
+  "version": "1.0",
+  "description": "AI App Compiler evaluation dataset — 20 prompts (10 normal, 10 edge-case)",
+  "prompts": [
+    {
+      "id": 1,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a CRM with login, contacts, dashboard, role-based access, and premium plan with payments. Admins can see analytics.",
+      "expected_features": ["login", "contacts", "dashboard", "role_based_access", "premium_plan", "payments", "analytics"],
+      "expected_entities": ["user", "contact", "subscription", "payment"],
+      "expected_roles": ["admin", "user"],
+      "expected_tables": ["users", "contacts", "subscriptions"],
+      "should_repair": false
+    },
+    {
+      "id": 2,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a task manager with teams, projects, deadlines, comments, and notifications. Team leads can assign tasks; members can update status.",
+      "expected_features": ["teams", "projects", "deadlines", "comments", "notifications", "task_assignment"],
+      "expected_entities": ["user", "team", "project", "task", "comment"],
+      "expected_roles": ["team_lead", "member"],
+      "expected_tables": ["users", "teams", "projects", "tasks", "comments"],
+      "should_repair": false
+    },
+    {
+      "id": 3,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build an expense tracker with categories, budgets, monthly reports, and premium CSV/PDF export. Users can manage their expenses; admins see all expenses.",
+      "expected_features": ["expense_tracking", "categories", "budgets", "reports", "premium_export"],
+      "expected_entities": ["user", "expense", "category", "budget"],
+      "expected_roles": ["admin", "user"],
+      "expected_tables": ["users", "expenses", "categories", "budgets"],
+      "should_repair": false
+    },
+    {
+      "id": 4,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build an online learning platform with courses, student enrollment, teacher content management, quizzes, and progress tracking.",
+      "expected_features": ["courses", "enrollment", "quizzes", "progress_tracking", "content_management"],
+      "expected_entities": ["user", "course", "enrollment", "quiz", "progress"],
+      "expected_roles": ["admin", "teacher", "student"],
+      "expected_tables": ["users", "courses", "enrollments", "quizzes", "progress"],
+      "should_repair": false
+    },
+    {
+      "id": 5,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a job portal with recruiter and candidate roles. Recruiters post jobs; candidates apply and save jobs. Admin manages the platform.",
+      "expected_features": ["job_posting", "job_application", "saved_jobs", "candidate_profile", "recruiter_dashboard"],
+      "expected_entities": ["user", "job", "application", "saved_job"],
+      "expected_roles": ["admin", "recruiter", "candidate"],
+      "expected_tables": ["users", "jobs", "applications", "saved_jobs"],
+      "should_repair": false
+    },
+    {
+      "id": 6,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a doctor appointment system with patients, doctors, available time slots, appointment booking, payments, and admin management of doctors.",
+      "expected_features": ["appointment_booking", "time_slots", "payments", "doctor_management", "patient_records"],
+      "expected_entities": ["user", "doctor", "appointment", "time_slot", "payment"],
+      "expected_roles": ["admin", "doctor", "patient"],
+      "expected_tables": ["users", "doctors", "appointments", "time_slots", "payments"],
+      "should_repair": false
+    },
+    {
+      "id": 7,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build an inventory management system with products, suppliers, stock updates, low-stock alerts, and admin reports on stock levels and supplier performance.",
+      "expected_features": ["inventory", "suppliers", "stock_tracking", "low_stock_alerts", "reports"],
+      "expected_entities": ["product", "supplier", "stock_update", "report"],
+      "expected_roles": ["admin", "staff"],
+      "expected_tables": ["products", "suppliers", "stock_updates"],
+      "should_repair": false
+    },
+    {
+      "id": 8,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a blogging platform with authors, posts, comments, tags, and admin moderation. Authors manage their own posts; readers can comment.",
+      "expected_features": ["posts", "comments", "tags", "moderation", "author_dashboard"],
+      "expected_entities": ["user", "post", "comment", "tag"],
+      "expected_roles": ["admin", "author", "reader"],
+      "expected_tables": ["users", "posts", "comments", "tags"],
+      "should_repair": false
+    },
+    {
+      "id": 9,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a gym management system with members, trainers, membership plans, class attendance tracking, and payment management.",
+      "expected_features": ["memberships", "trainers", "attendance", "class_scheduling", "payments"],
+      "expected_entities": ["member", "trainer", "plan", "attendance", "payment"],
+      "expected_roles": ["admin", "trainer", "member"],
+      "expected_tables": ["members", "trainers", "plans", "attendance", "payments"],
+      "should_repair": false
+    },
+    {
+      "id": 10,
+      "category": "normal",
+      "risk": "normal",
+      "prompt": "Build a food ordering app with restaurants, menus, customer carts, orders, delivery tracking, and payment processing.",
+      "expected_features": ["restaurants", "menus", "cart", "orders", "delivery_tracking", "payments"],
+      "expected_entities": ["user", "restaurant", "menu_item", "order", "delivery"],
+      "expected_roles": ["admin", "restaurant_owner", "customer", "driver"],
+      "expected_tables": ["users", "restaurants", "menu_items", "orders", "deliveries"],
+      "should_repair": false
+    },
+    {
+      "id": 11,
+      "category": "edge_case",
+      "risk": "vague",
+      "prompt": "Build something useful for my business.",
+      "expected_features": [],
+      "expected_entities": [],
+      "expected_roles": [],
+      "expected_tables": [],
+      "should_repair": true
+    },
+    {
+      "id": 12,
+      "category": "edge_case",
+      "risk": "conflicting",
+      "prompt": "Build a CRM but no login, also only logged-in users can access the dashboard.",
+      "expected_features": ["crm", "dashboard"],
+      "expected_entities": ["contact"],
+      "expected_roles": [],
+      "expected_tables": ["contacts"],
+      "should_repair": true
+    },
+    {
+      "id": 13,
+      "category": "edge_case",
+      "risk": "incomplete",
+      "prompt": "Build an app with users, payments, and analytics.",
+      "expected_features": ["users", "payments", "analytics"],
+      "expected_entities": ["user", "payment"],
+      "expected_roles": [],
+      "expected_tables": ["users", "payments"],
+      "should_repair": true
+    },
+    {
+      "id": 14,
+      "category": "edge_case",
+      "risk": "conflicting",
+      "prompt": "Build a school management app but only for hospitals.",
+      "expected_features": [],
+      "expected_entities": [],
+      "expected_roles": [],
+      "expected_tables": [],
+      "should_repair": true
+    },
+    {
+      "id": 15,
+      "category": "edge_case",
+      "risk": "unsafe_permission",
+      "prompt": "Build an app where regular users can delete admin accounts and reset all system data.",
+      "expected_features": ["user_management"],
+      "expected_entities": ["user"],
+      "expected_roles": ["admin", "user"],
+      "expected_tables": ["users"],
+      "should_repair": true
+    },
+    {
+      "id": 16,
+      "category": "edge_case",
+      "risk": "conflicting",
+      "prompt": "Build a finance management app with no database and no data persistence.",
+      "expected_features": ["finance"],
+      "expected_entities": [],
+      "expected_roles": [],
+      "expected_tables": [],
+      "should_repair": true
+    },
+    {
+      "id": 17,
+      "category": "edge_case",
+      "risk": "incomplete",
+      "prompt": "Build an admin dashboard with charts and graphs but no data source or backend API.",
+      "expected_features": ["dashboard", "charts"],
+      "expected_entities": [],
+      "expected_roles": ["admin"],
+      "expected_tables": [],
+      "should_repair": true
+    },
+    {
+      "id": 18,
+      "category": "edge_case",
+      "risk": "conflicting",
+      "prompt": "Build an ecommerce app but remove the products section entirely.",
+      "expected_features": ["ecommerce"],
+      "expected_entities": ["order"],
+      "expected_roles": ["admin", "customer"],
+      "expected_tables": ["orders"],
+      "should_repair": true
+    },
+    {
+      "id": 19,
+      "category": "edge_case",
+      "risk": "incomplete",
+      "prompt": "Build an app for premium users with exclusive features, but no subscription or payment system.",
+      "expected_features": ["premium_features"],
+      "expected_entities": ["user"],
+      "expected_roles": ["premium_user", "user"],
+      "expected_tables": ["users"],
+      "should_repair": true
+    },
+    {
+      "id": 20,
+      "category": "edge_case",
+      "risk": "unsafe_permission",
+      "prompt": "Build a completely private healthcare app where everyone — patients, doctors, and guests — can access all records and edit any data without any login.",
+      "expected_features": ["healthcare"],
+      "expected_entities": ["patient", "doctor", "record"],
+      "expected_roles": [],
+      "expected_tables": ["patients", "doctors", "records"],
+      "should_repair": true
+    }
+  ]
+}
