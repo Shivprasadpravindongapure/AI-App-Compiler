@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ai-app-compiler-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false        # Set this manually in Render dashboard (never commit API keys)
+      - key: DATABASE_URL
+        value: sqlite:///./ai_compiler.db
+      - key: MAX_REPAIR_ATTEMPTS
+        value: 3
+      - key: LLM_TEMPERATURE
+        value: "0.2"
+      - key: LLM_MAX_TOKENS
+        value: "8192"
+      - key: CORS_ORIGINS
+        sync: false        # Set to your Vercel URL after frontend is deployed

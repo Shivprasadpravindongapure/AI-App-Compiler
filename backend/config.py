@@ -41,9 +41,8 @@ DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./ai_compiler.db")
 # ── Server ────────────────────────────────────────────────────────────────────
 HOST: str  = os.getenv("HOST", "0.0.0.0")
 PORT: int  = int(os.getenv("PORT", "8000"))
-CORS_ORIGINS: list[str] = os.getenv(
-    "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
-).split(",")
+_cors_env = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
+CORS_ORIGINS: list[str] = ["*"] if _cors_env.strip() == "*" else [o.strip() for o in _cors_env.split(",")]
 
 # ── Pipeline tuning ───────────────────────────────────────────────────────────
 MAX_REPAIR_ATTEMPTS: int = int(os.getenv("MAX_REPAIR_ATTEMPTS", "3"))
