@@ -83,7 +83,7 @@ function RecentRunsTable({ runs }) {
     return <p className="text-sm text-slate-500 py-4 text-center">No runs recorded yet.</p>;
   }
 
-  const recent = runs.slice(-10).reverse();
+  const recent = runs.slice(0, 10);
 
   return (
     <div className="overflow-auto rounded-lg border border-slate-700">
@@ -94,17 +94,19 @@ function RecentRunsTable({ runs }) {
             <th className="text-left px-4 py-2.5">Status</th>
             <th className="text-right px-4 py-2.5">Latency</th>
             <th className="text-right px-4 py-2.5">Repairs</th>
-            <th className="text-left px-4 py-2.5">Prompt (truncated)</th>
+            <th className="text-left px-4 py-2.5">Prompt</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-700/50">
           {recent.map((run, i) => {
-            const isSuccess = run.success ?? run.status === 'success';
-            const isRepaired = run.repair_count > 0 || run.retries > 0;
+            // Backend fields: status, latency_ms, repair_attempts, prompt_snippet
+            const isSuccess = run.status === 'success' || run.status === 'repaired_success';
+            const isRepaired = (run.repair_attempts ?? 0) > 0;
+            const promptText = run.prompt_snippet ?? run.prompt ?? '';
             return (
-              <tr key={i} className="hover:bg-slate-800/40 transition-colors">
+              <tr key={run.id ?? i} className="hover:bg-slate-800/40 transition-colors">
                 <td className="px-4 py-2.5 font-mono text-slate-500">
-                  {run.id ?? recent.length - i}
+                  {run.id ?? (recent.length - i)}
                 </td>
                 <td className="px-4 py-2.5">
                   <span
@@ -118,7 +120,7 @@ function RecentRunsTable({ runs }) {
                   >
                     <span className={`w-1 h-1 rounded-full ${
                       isSuccess && !isRepaired ? 'bg-green-400' :
-                      isSuccess && isRepaired ? 'bg-amber-400' : 'bg-red-400'
+                      isSuccess && isRepaired  ? 'bg-amber-400' : 'bg-red-400'
                     }`} />
                     {isSuccess && !isRepaired ? 'Success' : isSuccess ? 'Repaired' : 'Failed'}
                   </span>
@@ -127,10 +129,10 @@ function RecentRunsTable({ runs }) {
                   {run.latency_ms != null ? `${Math.round(run.latency_ms)}ms` : '—'}
                 </td>
                 <td className="px-4 py-2.5 text-right tabular-nums text-slate-400">
-                  {run.repair_count ?? run.retries ?? 0}
+                  {run.repair_attempts ?? 0}
                 </td>
                 <td className="px-4 py-2.5 text-slate-500 max-w-xs truncate">
-                  {run.prompt ? `"${run.prompt.slice(0, 60)}…"` : '—'}
+                  {promptText ? `"${promptText.slice(0, 60)}${promptText.length > 60 ? '…' : ''}"` : '—'}
                 </td>
               </tr>
             );
@@ -242,7 +244,7 @@ export default function MetricsPanel({ metrics, runMetrics }) {
               <StatusRing
                 success={successCount}
                 failed={failedCount}
-                repaired={0}
+                repaired={metrics?.status_breakdown?.repaired_success ?? 0}
               />
             </div>
           </section>
